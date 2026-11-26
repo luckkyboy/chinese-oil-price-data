@@ -208,7 +208,12 @@
     },
     {
       "date": "2026-11-26",
-      "round": 23
+      "round": 23,
+      "skip": false,
+      "ndrc_notice": {
+        "title": "2026年11月26日国内成品油价格调整",
+        "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202611/t20261126_1409082.html"
+      }
     },
     {
       "date": "2026-12-10",
