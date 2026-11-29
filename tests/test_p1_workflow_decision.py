@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 from oilprice.io import read_json, write_json
 from oilprice.ndrc import NdrcNotice
 from oilprice.workflow_decision import (
-    ADJUSTMENT_DAY_CRON, CATCH_UP_CRON, decide_fetch, decide_fetch_for_repository,
+    ADJUSTMENT_DAY_TIMES, CATCH_UP_TIMES, decide_fetch, decide_fetch_for_repository,
 )
 
 
@@ -494,13 +494,13 @@ class RepositoryDecisionTests(unittest.TestCase):
                    _summary("partial", ["420000", "640000"]))
         with patch("oilprice.workflow_decision.find_ndrc_notice") as lookup:
             for day in range(12, 19):
-                for cron in (ADJUSTMENT_DAY_CRON, CATCH_UP_CRON):
-                    with self.subTest(day=day, cron=cron):
+                for slot in ("11:00", "16:30", "17:30", "19:00", "21:00", "23:30", "19:30", "11:01"):
+                    with self.subTest(day=day, slot=slot):
                         decision = decide_fetch_for_repository(
-                            self.root, today_shanghai=date(2026, 11, day), scheduled_cron=cron,
+                            self.root, triggered_at=f"2026-11-{day:02d} {slot}:01",
                         )
-                        allowed = (day == 12 and cron == ADJUSTMENT_DAY_CRON) or (
-                            13 <= day <= 17 and cron == CATCH_UP_CRON
+                        allowed = (day == 12 and slot in ADJUSTMENT_DAY_TIMES) or (
+                            13 <= day <= 17 and slot in CATCH_UP_TIMES
                         )
                         self.assertEqual(decision.mode, "missing" if allowed else "skip")
                         self.assertEqual(decision.target_date, "2026-11-12")
@@ -514,7 +514,7 @@ class RepositoryDecisionTests(unittest.TestCase):
             "国内成品油价格调整", "https://www.ndrc.gov.cn/notice",
         )) as lookup:
             decision = decide_fetch_for_repository(
-                self.root, today_shanghai=date(2026, 10, 15), scheduled_cron=ADJUSTMENT_DAY_CRON,
+                self.root, triggered_at="2026-10-15 16:30:00",
             )
         self.assertEqual(decision.target_date, "2026-10-15")
         self.assertEqual(decision.mode, "force")
@@ -523,9 +523,9 @@ class RepositoryDecisionTests(unittest.TestCase):
     def test_wrong_schedule_does_not_query_or_change_calendar(self) -> None:
         before = self.calendar_path.read_bytes()
         with patch("oilprice.workflow_decision.find_ndrc_notice") as lookup:
-            for day, cron in ((15, CATCH_UP_CRON), (16, ADJUSTMENT_DAY_CRON)):
+            for triggered_at in ("2026-10-15 11:00:00", "2026-10-16 16:30:00"):
                 decision = decide_fetch_for_repository(
-                    self.root, today_shanghai=date(2026, 10, day), scheduled_cron=cron,
+                    self.root, triggered_at=triggered_at,
                 )
                 self.assertEqual(decision.reason, "outside_fetch_schedule")
             lookup.assert_not_called()
@@ -534,9 +534,9 @@ class RepositoryDecisionTests(unittest.TestCase):
     def test_completed_window_skips_both_schedule_phases(self) -> None:
         write_json(self.root / "data/prices/2026/2026-10-15.summary.json", _summary("complete"))
         with patch("oilprice.workflow_decision.find_ndrc_notice") as lookup:
-            for day, cron in ((15, ADJUSTMENT_DAY_CRON), (16, CATCH_UP_CRON)):
+            for triggered_at in ("2026-10-15 16:30:00", "2026-10-16 11:00:00"):
                 decision = decide_fetch_for_repository(
-                    self.root, today_shanghai=date(2026, 10, day), scheduled_cron=cron,
+                    self.root, triggered_at=triggered_at,
                 )
                 self.assertEqual(decision.reason, "already_complete")
             lookup.assert_not_called()
@@ -550,18 +550,43 @@ class RepositoryDecisionTests(unittest.TestCase):
         with patch("oilprice.workflow_decision.find_ndrc_notice") as lookup:
             for day, expected in ((4, "force"), (5, "skip")):
                 decision = decide_fetch_for_repository(
-                    self.root, today_shanghai=date(2027, 1, day), scheduled_cron=CATCH_UP_CRON,
+                    self.root, triggered_at=f"2027-01-{day:02d} 19:00:59",
                 )
                 self.assertEqual(decision.target_date, "2026-12-30")
                 self.assertEqual(decision.mode, expected)
             lookup.assert_not_called()
 
-    def test_workflow_crons_match_decision_phases(self) -> None:
-        import re
+    def test_workflow_uses_external_dispatch_time(self) -> None:
         workflow = Path(".github/workflows/daily-fetch.yml").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r'cron: "([^"]+)"', workflow),
-                         [ADJUSTMENT_DAY_CRON, CATCH_UP_CRON])
-        self.assertIn('scheduled_cron=os.environ.get("SCHEDULE_CRON", "")', workflow)
+        self.assertNotIn("  schedule:", workflow)
+        self.assertNotIn("github.event.schedule", workflow)
+        self.assertIn('triggered_at=os.environ.get("TRIGGERED_AT", "")', workflow)
+
+    def test_trigger_time_overrides_runner_date_even_across_midnight(self) -> None:
+        self.calendar["adjustment_dates"][0]["skip"] = False
+        write_json(self.calendar_path, self.calendar)
+        decision = decide_fetch_for_repository(
+            self.root, triggered_at="2026-10-15 23:30:59", today_shanghai=date(2026, 10, 22),
+        )
+        self.assertEqual(decision.target_date, "2026-10-15")
+        self.assertEqual(decision.mode, "force")
+
+    def test_trigger_time_is_strict_and_cannot_bypass_automatic_rules(self) -> None:
+        for value in (" ", "2026-1-15 11:00:00", "2026-10-15T11:00:00", "2026-10-15 11:00",
+                      "2026-02-30 11:00:00", "2026-10-15 24:00:00", "2026-10-15 11:00:00+08:00"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                decide_fetch_for_repository(self.root, triggered_at=value)
+        with self.assertRaises(ValueError):
+            decide_fetch_for_repository(self.root, requested_date="2026-10-15",
+                                        triggered_at="2026-10-15 11:00:00")
+
+    def test_trigger_year_requires_its_calendar(self) -> None:
+        with self.assertRaises(FileNotFoundError):
+            decide_fetch_for_repository(self.root, triggered_at="2027-01-01 11:00:01")
+
+    def test_no_due_window_uses_existing_skip_reason(self) -> None:
+        decision = decide_fetch_for_repository(self.root, triggered_at="2026-01-01 11:00:01")
+        self.assertEqual(decision.reason, "no_due_adjustment_date")
 
 
 if __name__ == "__main__":

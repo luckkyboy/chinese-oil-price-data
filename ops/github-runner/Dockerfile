@@ -8,6 +8,7 @@ RUN apt-get update \
         bash \
         ca-certificates \
         curl \
+        cron \
         git \
         gzip \
         jq \
@@ -74,12 +75,18 @@ RUN set -eux \
     && /opt/cloakbrowser/chrome --version \
     && echo '[PASS] CloakBrowser Chromium downloaded and verified'
 
-RUN useradd --create-home --shell /bin/bash runner \
+RUN ln -snf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
+    && echo Asia/Shanghai > /etc/timezone \
+    && useradd --create-home --shell /bin/bash runner \
     && mkdir -p /runner-data/actions-runner /runner-data/_work /runner-data/home /runner-data/venv \
     && chown -R runner:runner /runner-data /home/runner
 
 COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+COPY dispatch.py /opt/oilprice-cron/dispatch.py
+COPY check-ready.py /opt/oilprice-cron/check-ready.py
+COPY crontab /etc/cron.d/oilprice-workflow
+RUN chmod +x /entrypoint.sh \
+    && chmod 0644 /etc/cron.d/oilprice-workflow
 
 WORKDIR /runner-data
 

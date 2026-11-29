@@ -60,7 +60,7 @@ PARSER_FUNCTIONS: dict[str, Callable[[str], ParsedNoticePayload]] = {
 # All adapters share adjustment-date inference; bump their provenance together.
 PARSER_REVISIONS = {name: 2 for name in PARSER_FUNCTIONS}
 PARSER_REVISIONS["guizhou"] = 3
-PARSER_REVISIONS["shaanxi"] = 3
+PARSER_REVISIONS["shaanxi"] = 4
 PARSER_REVISIONS["sichuan"] = 3
 PARSER_REVISIONS["ningxia"] = 3
 

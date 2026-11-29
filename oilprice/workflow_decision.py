@@ -15,8 +15,8 @@ from oilprice.ndrc import find_ndrc_notice
 FetchMode = Literal["force", "missing", "skip"]
 _PROVINCE_CODE_PATTERN = re.compile(r"^[0-9]{6}$")
 _MAX_AUTOMATIC_RETRY_DAYS = 5
-ADJUSTMENT_DAY_CRON = "30 9,11,13,15 * * *"
-CATCH_UP_CRON = "0 3,11 * * *"
+ADJUSTMENT_DAY_TIMES = frozenset({"16:30", "17:30", "19:00", "21:00", "23:30"})
+CATCH_UP_TIMES = frozenset({"11:00", "19:00"})
 
 
 @dataclass(frozen=True)
@@ -115,11 +115,24 @@ def decide_fetch_for_repository(
     *,
     requested_date: str = "",
     today_shanghai: date | None = None,
-    scheduled_cron: str = "",
+    triggered_at: str = "",
 ) -> FetchDecision:
-    """Choose a window and cache its confirmed NDRC adjustment decision."""
+    """Choose a window using the dispatch's Beijing time, or the manual clock.
+
+    External cron dispatches must supply ``triggered_at`` in canonical
+    YYYY-MM-DD HH:mm:ss format. Seconds are accepted throughout the scheduled
+    minute. Queue delays never change the dispatch's date or eligible slot.
+    Explicit manual dates retain the recovery behavior and cannot be combined
+    with an automatic timestamp.
+    """
 
     root = root.resolve()
+    trigger_time = None
+    if triggered_at:
+        if requested_date.strip():
+            raise ValueError("triggered_at and workflow_dispatch date are mutually exclusive")
+        trigger_time = _parse_triggered_at(triggered_at)
+        today_shanghai = trigger_time.date()
     if today_shanghai is None:
         today_shanghai = datetime.now(ZoneInfo("Asia/Shanghai")).date()
     # Announcements become available on the adjustment day itself.
@@ -152,14 +165,10 @@ def decide_fetch_for_repository(
     if decision.mode == "skip":
         return decision
 
-    if scheduled_cron and not requested_date.strip():
-        if scheduled_cron not in {ADJUSTMENT_DAY_CRON, CATCH_UP_CRON}:
-            raise ValueError(f"unknown workflow schedule: {scheduled_cron}")
+    if trigger_time is not None:
         is_adjustment_day = decision.target_date == today_shanghai.isoformat()
-        expected_cron = ADJUSTMENT_DAY_CRON if is_adjustment_day else CATCH_UP_CRON
-        if scheduled_cron != expected_cron:
-            # Use the event's cron identity rather than the job's actual start
-            # hour: GitHub queues can delay the final 19:00 catch-up run.
+        allowed_times = ADJUSTMENT_DAY_TIMES if is_adjustment_day else CATCH_UP_TIMES
+        if trigger_time.strftime("%H:%M") not in allowed_times:
             return FetchDecision(
                 target_date=decision.target_date, mode="skip",
                 reason="outside_fetch_schedule", summary_path=decision.summary_path,
@@ -195,6 +204,16 @@ def decide_fetch_for_repository(
         through_date=through_date,
         requested_date=requested_date,
     )
+
+
+def _parse_triggered_at(value: str) -> datetime:
+    if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}", value) is None:
+        raise ValueError("triggered_at must use Beijing YYYY-MM-DD HH:mm:ss format")
+    try:
+        parsed = datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
+    except ValueError as exc:
+        raise ValueError("triggered_at must use Beijing YYYY-MM-DD HH:mm:ss format") from exc
+    return parsed.replace(tzinfo=ZoneInfo("Asia/Shanghai"))
 
 
 def _load_repository_calendars(

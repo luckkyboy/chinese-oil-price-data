@@ -1,7 +1,7 @@
 name: daily-fetch
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 
 defaults:
@@ -9,13 +9,12 @@ defaults:
     shell: bash
 
 on:
-  schedule:
-    # UTC -> Beijing: adjustment day at 17:30, 19:30, 21:30, 23:30.
-    - cron: "30 9,11,13,15 * * *"
-    # UTC -> Beijing: catch up on days D+1 through D+5 at 11:00 and 19:00.
-    - cron: "0 3,11 * * *"
   workflow_dispatch:
     inputs:
+      triggered_at:
+        description: "Docker cron: Beijing time YYYY-MM-DD HH:mm:ss. Leave empty for manual runs; cannot combine with date."
+        required: false
+        type: string
       date:
         description: "Optional YYYY-MM-DD. If omitted, check the latest window due today in Asia/Shanghai (within 5 days). Explicit dates bypass the automatic retry deadline."
         required: false
@@ -34,6 +33,9 @@ jobs:
       provinces_missing: ${{ steps.decide.outputs.provinces_missing }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          # A queued dispatch should see data published by preceding runs.
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-python@v6
         with:
@@ -45,7 +47,7 @@ jobs:
         id: decide
         env:
           DATE_INPUT: ${{ github.event.inputs.date }}
-          SCHEDULE_CRON: ${{ github.event.schedule }}
+          TRIGGERED_AT: ${{ inputs.triggered_at }}
         run: |
           python - <<'PY'
           import os
@@ -58,7 +60,7 @@ jobs:
           decision = decide_fetch_for_repository(
               Path.cwd(),
               requested_date=os.environ.get("DATE_INPUT", ""),
-              scheduled_cron=os.environ.get("SCHEDULE_CRON", ""),
+              triggered_at=os.environ.get("TRIGGERED_AT", ""),
           )
           outputs = decision.as_outputs()
 
@@ -89,7 +91,7 @@ jobs:
           FETCH_MODE: ${{ steps.decide.outputs.mode || 'failed' }}
           FETCH_REASON: ${{ steps.decide.outputs.reason || 'unknown' }}
           PROVINCES_MISSING: ${{ steps.decide.outputs.provinces_missing || '' }}
-          SCHEDULE_CRON: ${{ github.event.schedule }}
+          TRIGGERED_AT: ${{ inputs.triggered_at }}
         run: |
           printf '%s\n' "### Daily Oil Price Workflow" >> "$GITHUB_STEP_SUMMARY"
           printf '\n' >> "$GITHUB_STEP_SUMMARY"
@@ -97,7 +99,7 @@ jobs:
           printf '%s\n' "- mode: ${FETCH_MODE}" >> "$GITHUB_STEP_SUMMARY"
           printf '%s\n' "- reason: ${FETCH_REASON}" >> "$GITHUB_STEP_SUMMARY"
           printf '%s\n' "- provinces_missing: ${PROVINCES_MISSING}" >> "$GITHUB_STEP_SUMMARY"
-          printf '%s\n' "- schedule (UTC): ${SCHEDULE_CRON:-manual}" >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "- triggered_at (Beijing): ${TRIGGERED_AT:-manual}" >> "$GITHUB_STEP_SUMMARY"
           printf '%s\n' "- decision time (Beijing): $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M:%S')" >> "$GITHUB_STEP_SUMMARY"
 
   fetch:

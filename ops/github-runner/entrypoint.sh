@@ -27,6 +27,27 @@ if [ "$(id -u)" = "0" ]; then
     echo "Copied PaddleOCR models to ${DATA_ROOT}/binary/paddlex-models"
   fi
   chown -R runner:runner "${DATA_ROOT}"
+  if [ "${ENABLE_WORKFLOW_CRON:-false}" = "true" ]; then
+    export TZ=Asia/Shanghai
+    python3 /opt/oilprice-cron/dispatch.py --configure
+    echo "Starting workflow cron; Beijing time: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+    cron -f &
+    cron_pid=$!
+    runuser -u runner -- "$0" "$@" &
+    runner_pid=$!
+    cleanup() {
+      kill -TERM "${cron_pid}" "${runner_pid}" 2>/dev/null || true
+      wait "${cron_pid}" "${runner_pid}" 2>/dev/null || true
+    }
+    trap 'exit 0' TERM INT
+    trap cleanup EXIT
+    # If either process exits, stop both and let Docker restart the container.
+    set +e
+    wait -n "${cron_pid}" "${runner_pid}"
+    child_status=$?
+    set -e
+    exit "${child_status}"
+  fi
   exec runuser -u runner -- "$0" "$@"
 fi
 
@@ -42,7 +63,6 @@ if [ ! -x "${VENV_DIR}/bin/python" ]; then
   python3 -m venv "${VENV_DIR}"
 fi
 export PATH="${VENV_DIR}/bin:${PATH}"
-python -m pip install --upgrade pip setuptools wheel
 
 cd "${RUNNER_ROOT}"
 

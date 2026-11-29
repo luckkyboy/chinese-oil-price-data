@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 
 from oilprice.parsers import parse_notice
 
@@ -19,6 +20,18 @@ COMPLETE_TABLE_TEXT = """
 
 
 class ShaanxiParserTests(unittest.TestCase):
+    def test_actual_november_ocr_with_missing_gasoline_heading(self) -> None:
+        ocr = (Path(__file__).parent / "fixtures/shaanxi-2026-11-26.ocr.txt").read_text(encoding="utf-8")
+        text = "现将我省汽、柴油最高零售价格公布如下，自2026年11月26日24时起执行。\n" + ocr
+        result = parse_notice("shaanxi", text)
+        self.assertEqual(result["adjustment_date"], "2026-11-26")
+        self.assertEqual(result["confidence"], "medium")
+        self.assertEqual([zone["items"] for zone in result["extracted_zones"]], [
+            {"89": 7.45, "92": 7.90, "95": 8.35, "0": 7.58},
+            {"89": 7.53, "92": 7.98, "95": 8.43, "0": 7.75},
+            {"89": 7.45, "92": 7.90, "95": 8.35, "0": 7.75},
+        ])
+
     def test_expands_gasoline_and_diesel_rows_into_three_location_zones(self) -> None:
         result = parse_notice("shaanxi", COMPLETE_TABLE_TEXT)
 

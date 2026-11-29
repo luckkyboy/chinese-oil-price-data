@@ -75,7 +75,7 @@ class NoticeDateSemanticsTests(unittest.TestCase):
 
     def test_parser_versions_are_adapter_specific_and_follow_fallbacks(self) -> None:
         self.assertEqual(parser_version("beijing"), "beijing-v2")
-        self.assertEqual(parser_version("shaanxi"), "shaanxi-v3")
+        self.assertEqual(parser_version("shaanxi"), "shaanxi-v4")
         self.assertEqual(parser_version("unknown-adapter"), "generic-v2")
 
     def test_filter_prefers_explicit_adjustment_date_and_keeps_legacy_fallback(self) -> None:

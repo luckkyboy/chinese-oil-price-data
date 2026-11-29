@@ -1,0 +1,6 @@
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# /etc/localtime and TZ are Asia/Shanghai. This is a system crontab (user=root).
+0 11,19,21 * * * root /usr/bin/python3 /opt/oilprice-cron/dispatch.py --cron > /proc/1/fd/1 2> /proc/1/fd/2
+30 16,17,23 * * * root /usr/bin/python3 /opt/oilprice-cron/dispatch.py --cron > /proc/1/fd/1 2> /proc/1/fd/2
+

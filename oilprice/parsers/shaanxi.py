@@ -89,6 +89,15 @@ def _extract_zone_rows(
 
 
 def _split_sections(text: str) -> tuple[str, str]:
+    # OCR can drop the standalone 汽 header (or place 柴 and 油 on separate
+    # lines). The four distinct zone labels identify these two tables without
+    # depending on fuel names in the heading or surrounding announcement prose.
+    gas_positions = [text.find(name) for name in GAS_ZONE_NAMES]
+    diesel_positions = [text.find(name) for name in DIESEL_ZONE_NAMES]
+    if all(position >= 0 for position in [*gas_positions, *diesel_positions]):
+        diesel_start = min(diesel_positions)
+        if max(gas_positions) < diesel_start:
+            return text[min(gas_positions):diesel_start], text[diesel_start:]
     gas_match = re.search(r"汽\s*油", text)
     if not gas_match:
         return "", ""

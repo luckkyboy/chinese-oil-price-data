@@ -1,0 +1,29 @@
+services:
+  runner:
+    build: .
+    container_name: oilprice-github-runner
+    restart: unless-stopped
+    shm_size: 500m
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ${RUNNER_DATA_DIR:-/docker/oilprice/github-runner}:/runner-data
+    environment:
+      TZ: Asia/Shanghai
+      ENABLE_WORKFLOW_CRON: "true"
+      GITHUB_REPOSITORY: ${GITHUB_REPOSITORY:?Set GITHUB_REPOSITORY in .env}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:?Set GITHUB_TOKEN in .env}
+      GITHUB_REF: ${GITHUB_REF:-main}
+      GITHUB_WORKFLOW: daily-fetch.yml
+      GH_REPOSITORY_URL: https://github.com/${GITHUB_REPOSITORY:?Set GITHUB_REPOSITORY in .env}
+      GH_RUNNER_TOKEN: ${GH_RUNNER_TOKEN:-}
+      GH_RUNNER_NAME: oilprice-github-runner
+      GH_RUNNER_LABELS: oilprice
+      RUNNER_VERSION: ${RUNNER_VERSION:-2.334.0}
+      DISABLE_MODEL_SOURCE_CHECK: "True"
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
