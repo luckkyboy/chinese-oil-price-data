@@ -3,17 +3,8 @@
   "price_file": "/data/prices/2026/2026-11-26.json",
   "status": "partial",
   "provinces_total": 31,
-  "provinces_success": 21,
+  "provinces_success": 30,
   "provinces_missing": [
-    "120000",
-    "210000",
-    "310000",
-    "330000",
-    "350000",
-    "410000",
-    "450000",
-    "460000",
-    "510000",
-    "530000"
+    "610000"
   ]
 }
