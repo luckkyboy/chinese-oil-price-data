@@ -336,6 +336,58 @@ curl 'https://api.luckkyboy.workers.dev/oil-price' \
   -d '{"query":"陕西汉中汉台"}'
 ```
 
-响应包含匹配地区、省份、价区、各油品价格、单位、调价日期、生效时间和缺失油品。市县价格来自其所属价区；查询结果是否可用取决于地区映射和本项目对应快照的数据覆盖。API 有自身缓存刷新周期，不保证与每次仓库提交即时同步。
+可以直接打开 [北京油价查询示例](https://api.luckkyboy.workers.dev/oil-price?query=%E5%8C%97%E4%BA%AC)：
+
+```http
+GET https://api.luckkyboy.workers.dev/oil-price?query=北京
+```
+
+返回结果示例（对应 `2026-11-26` 调价数据，实际价格和更新时间会随数据更新）：
+
+```json
+{
+  "code": 200,
+  "message": "获取成功！项目可以私有化部署，项目地址：https://github.com/luckkyboy/chinese-common-api",
+  "data": {
+    "region": "北京",
+    "province_code": "110000",
+    "zone_code": "default",
+    "province_name": "北京市",
+    "zone_name": "默认价区",
+    "items": [
+      {
+        "code": "0",
+        "name": "0#柴油",
+        "price": "7.74"
+      },
+      {
+        "code": "89",
+        "name": "89#汽油",
+        "price": "7.5"
+      },
+      {
+        "code": "92",
+        "name": "92#汽油",
+        "price": "8.02"
+      },
+      {
+        "code": "95",
+        "name": "95#汽油",
+        "price": "8.54"
+      }
+    ],
+    "unit": "CNY/L",
+    "currency": "CNY",
+    "adjustment_date": "2026-11-26",
+    "effective_from": "2026-11-27T00:00:00+08:00",
+    "missing_products": [],
+    "latest_updated_at": "2026-11-29T16:50:16+08:00"
+  }
+}
+```
+
+响应包含匹配地区、省份、价区、各油品价格、单位、调价日期、生效时间和缺失油品。API 的 `items` 是数组，其中 `price` 为字符串；本仓库快照的 `items` 则是以油品代码为键、数值价格为值的对象。
+
+市县价格来自其所属价区；查询结果是否可用取决于地区映射和本项目对应快照的数据覆盖。API 有自身缓存刷新周期，不保证与每次仓库提交即时同步。
 
 接口详情和部署方式请查看 [chinese-common-api README](https://github.com/luckkyboy/chinese-common-api#readme)。欢迎使用，也欢迎为两个项目提交 Issue 或 PR。
