@@ -6,9 +6,13 @@
 
 > [!NOTE]
 > 如果希望直接通过 HTTP 查询具体市、县的油价，推荐我维护的 [chinese-common-api](https://github.com/luckkyboy/chinese-common-api)。它基于本项目的价格快照，结合地区到价区的映射，返回所查询地区适用的油价，适合网站、小程序、机器人等应用接入。
+
 > 项目采用 TypeScript + Hono，支持 Cloudflare Workers 和 本地Node/Docker 部署。
+
 > **API 服务地址：[https://api.luckkyboy.workers.dev](https://api.luckkyboy.workers.dev)**
+
 > 可以直接打开 [北京油价查询示例](https://api.luckkyboy.workers.dev/oil-price?query=%E5%8C%97%E4%BA%AC)
+
 > 欢迎使用，也欢迎为两个项目提交 Issue 或 PR。
 
 ## 数据文件说明
