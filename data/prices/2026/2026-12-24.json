@@ -1,0 +1,341 @@
+{
+  "adjustment_date": "2026-12-24",
+  "effective_from": "2026-12-25T00:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "unit": "CNY/L",
+  "currency": "CNY",
+  "products": [
+    "89",
+    "92",
+    "95",
+    "0"
+  ],
+  "provinces": [
+    {
+      "province_code": "150000",
+      "province_name": "内蒙古自治区",
+      "sources": [
+        {
+          "name": "内蒙古自治区发展和改革委员会",
+          "url": "https://fgw.nmg.gov.cn/ywgz/jfgz/cpyjg/202612/t20261224_2994955.html",
+          "notice_id": "neimenggu-522d31192625bcae6f5b0219126578c6",
+          "title": "我区成品油价格调整",
+          "raw_sha256": "816821f9cdb5bf0192da85465ba3882694c6d2a334c9bf30fa2e5b333cb019cf",
+          "adapter": "neimenggu",
+          "parser_version": "neimenggu-v2",
+          "extracted_at": "2026-12-24T16:31:41+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "low"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "east",
+          "zone_name": "东部价区",
+          "items": {
+            "92": 7.85,
+            "95": 8.36,
+            "0": 7.32
+          },
+          "missing_products": [
+            "89"
+          ]
+        },
+        {
+          "zone_code": "west",
+          "zone_name": "西部价区",
+          "items": {
+            "92": 7.8,
+            "95": 8.28,
+            "0": 7.31
+          },
+          "missing_products": [
+            "89"
+          ]
+        }
+      ]
+    },
+    {
+      "province_code": "220000",
+      "province_name": "吉林省",
+      "sources": [
+        {
+          "name": "吉林省发展和改革委员会",
+          "url": "https://jldrc.jl.gov.cn/ztzl/nyzyjg/202612/t20261224_3697631.html",
+          "notice_id": "jilin-44d45970b3d89f38177ede53c847e6f7",
+          "title": "吉林省成品油最高零售价格表（2026年12月24日24时起执行）",
+          "raw_sha256": "f68cdc18f9177f49650f2b503711e58a5c2b603b8bd8ae593d3c64f4e84c2550",
+          "adapter": "generic",
+          "parser_version": "generic-v2",
+          "extracted_at": "2026-12-24T16:31:43+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "92": 7.76,
+            "95": 8.37,
+            "0": 7.37
+          },
+          "missing_products": [
+            "89"
+          ]
+        }
+      ]
+    },
+    {
+      "province_code": "340000",
+      "province_name": "安徽省",
+      "sources": [
+        {
+          "name": "安徽省发展和改革委员会",
+          "url": "https://fzggw.ah.gov.cn/ywdt/tzgg/150774621.html",
+          "notice_id": "anhui-3b780b63dc547ab8bb65bbbce700710d",
+          "title": "安徽省发展改革委关于调整安徽省成品油价格的通告",
+          "raw_sha256": "5d564158b558bc4635910d1a5d750c6dc315cc48688d71ed15f166c26cd52b13",
+          "adapter": "anhui",
+          "parser_version": "anhui-v2",
+          "extracted_at": "2026-12-24T16:31:48+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "89": 7.26,
+            "92": 7.75,
+            "95": 8.29,
+            "0": 7.49
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
+      "province_code": "360000",
+      "province_name": "江西省",
+      "sources": [
+        {
+          "name": "江西省发展和改革委员会",
+          "url": "https://drc.jiangxi.gov.cn/jxsfzhggwyh/col/col14590/content/content_2136010652162162688.html",
+          "notice_id": "jiangxi-6d44c5d3d175594832894d0ae57d3aa7",
+          "title": "江西省发展改革委关于成品油价格调整的通告",
+          "raw_sha256": "267722b5740cafdf5babf0d37c99f920f349ef2231ebb07a9e06ec4cadcbf430",
+          "adapter": "jiangxi",
+          "parser_version": "jiangxi-v2",
+          "extracted_at": "2026-12-24T16:31:50+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "89": 7.21,
+            "92": 7.76,
+            "95": 8.33,
+            "0": 7.5
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
+      "province_code": "370000",
+      "province_name": "山东省",
+      "sources": [
+        {
+          "name": "山东省发展和改革委员会",
+          "url": "http://fgw.shandong.gov.cn/art/2026/12/24/art_91082_10549985.html",
+          "notice_id": "shandong-9ccbb27ec5ac61115c8e9e88b5675d27",
+          "title": "我省成品油价格调整(2026年12月24日)",
+          "raw_sha256": "d2636cc91942fcc5d5ddd8088284ae2e354aa729a1559dd1d408dabbd59f52c6",
+          "adapter": "shandong",
+          "parser_version": "shandong-v2",
+          "extracted_at": "2026-12-24T16:31:50+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "89": 7.21,
+            "92": 7.76,
+            "95": 8.32,
+            "0": 7.37
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
+      "province_code": "420000",
+      "province_name": "湖北省",
+      "sources": [
+        {
+          "name": "湖北省发展和改革委员会",
+          "url": "https://fgw.hubei.gov.cn/fbjd/zc/zcwj/gg/202612/t20261224_6153247.shtml",
+          "notice_id": "hubei-dbb100d110be0f12e5b5a870df995852",
+          "title": "2026年12月24日24时起 湖北成品油价格调整",
+          "raw_sha256": "733a5268b37b165be930161bd352a750dd7f0392a2264ba8e41475f460f417b3",
+          "adapter": "generic",
+          "parser_version": "generic-v2",
+          "extracted_at": "2026-12-24T16:31:52+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "92": 7.81,
+            "95": 8.36,
+            "0": 7.45
+          },
+          "missing_products": [
+            "89"
+          ]
+        }
+      ]
+    },
+    {
+      "province_code": "520000",
+      "province_name": "贵州省",
+      "sources": [
+        {
+          "name": "贵州省发展和改革委员会",
+          "url": "https://fgw.guizhou.gov.cn/fggz/tzgg/202612/t20261224_91235989.html",
+          "notice_id": "guizhou-af4ce3f5befe77392faae2ba9b2dfb5d",
+          "title": "2026年12月24日24时起贵州成品油价格调整",
+          "raw_sha256": "1cd640e1839e8e6531ad7c773443f64ca4d9b9e644fbbe21e542d71ed8c6109d",
+          "adapter": "guizhou",
+          "parser_version": "guizhou-v3",
+          "extracted_at": "2026-12-24T16:32:25+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "guizhou-1",
+          "zone_name": "一价区",
+          "items": {
+            "89": 7.48,
+            "92": 7.93,
+            "95": 8.37,
+            "0": 7.56
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "guizhou-2",
+          "zone_name": "二价区",
+          "items": {
+            "89": 7.51,
+            "92": 7.96,
+            "95": 8.41,
+            "0": 7.59
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "guizhou-3",
+          "zone_name": "三价区",
+          "items": {
+            "89": 7.54,
+            "92": 7.99,
+            "95": 8.44,
+            "0": 7.62
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
+      "province_code": "640000",
+      "province_name": "宁夏回族自治区",
+      "sources": [
+        {
+          "name": "宁夏回族自治区发展和改革委员会",
+          "url": "https://fzggw.nx.gov.cn/tzgg/202612/t20261224_5444812.html",
+          "notice_id": "ningxia-88d063615aed63d047e6776974f550df",
+          "title": "宁夏成品油价格调整公告（2026年第22号）",
+          "raw_sha256": "e7b28105148fce45175132c5cd4fcf9bb3174f3877b478df164010a1ba89b58a",
+          "adapter": "ningxia",
+          "parser_version": "ningxia-v3",
+          "extracted_at": "2026-12-24T16:31:57+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "89": 7.26,
+            "92": 7.7,
+            "95": 8.13,
+            "0": 7.34
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
+      "province_code": "650000",
+      "province_name": "新疆维吾尔自治区",
+      "sources": [
+        {
+          "name": "新疆维吾尔自治区发展和改革委员会",
+          "url": "https://xjdrc.xinjiang.gov.cn/xjfgw/c108396/202612/cb4df4c210634b4b9edd797abc25272f.shtml",
+          "notice_id": "xinjiang-a9e31e9d3761ae108d4a1485e0190300",
+          "title": "我区成品油价格调整",
+          "raw_sha256": "987650e64377e37f6e32be69c170d98ca56119648ba1b87399bb0fcb139ce0f3",
+          "adapter": "xinjiang",
+          "parser_version": "xinjiang-v2",
+          "extracted_at": "2026-12-24T16:31:58+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "89": 7.0,
+            "92": 7.42,
+            "95": 7.84,
+            "0": 7.25
+          },
+          "missing_products": []
+        }
+      ]
+    }
+  ],
+  "updated_at": "2026-12-24T16:32:32+08:00"
+}
