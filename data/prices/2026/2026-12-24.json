@@ -44,6 +44,38 @@
       ]
     },
     {
+      "province_code": "120000",
+      "province_name": "天津市",
+      "sources": [
+        {
+          "name": "天津市发展和改革委员会",
+          "url": "https://fzgg.tj.gov.cn/xxfb/tzggx/202612/t20261224_7694973.html",
+          "notice_id": "tianjin-8be810138adee55fb84bf72e6a0aa1a3",
+          "title": "天津市发展改革委关于调整我市成品油价格的公告 2026-12-24",
+          "raw_sha256": "c56d3a4407372701a8506fb4262ea809be3e34da1e3d34431157e910596bd1dc",
+          "adapter": "generic",
+          "parser_version": "generic-v2",
+          "extracted_at": "2026-12-24T19:01:07+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "89": 7.22,
+            "92": 7.79,
+            "95": 8.23,
+            "0": 7.46
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
       "province_code": "130000",
       "province_name": "河北省",
       "sources": [
@@ -70,6 +102,38 @@
             "92": 7.79,
             "95": 8.23,
             "0": 7.46
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
+      "province_code": "140000",
+      "province_name": "山西省",
+      "sources": [
+        {
+          "name": "山西省发展和改革委员会",
+          "url": "https://fgw.shanxi.gov.cn/tzgg/202612/t20261224_10315258.shtml",
+          "notice_id": "shanxi-450427a876c4fb89ade4fc4a59d4ced8",
+          "title": "关于调整我省成品油零售价格的公告",
+          "raw_sha256": "dbde74b8543b8761c9d429e76ed2572882cd6caa5a3d1b49a71a8f954a3920cf",
+          "adapter": "shanxi",
+          "parser_version": "shanxi-v2",
+          "extracted_at": "2026-12-24T19:01:08+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "89": 7.25,
+            "92": 7.74,
+            "95": 8.36,
+            "0": 7.52
           },
           "missing_products": []
         }
@@ -347,6 +411,38 @@
       ]
     },
     {
+      "province_code": "350000",
+      "province_name": "福建省",
+      "sources": [
+        {
+          "name": "福建省发展和改革委员会",
+          "url": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202612/t20261224_7272429.htm",
+          "notice_id": "fujian-042fc16aebc5d3555fdbbe577f31cb78",
+          "title": "福建省发展和改革委员会关于成品油价格调整的通告",
+          "raw_sha256": "5c4fad2af016af12d5b513a5a13bca68ebea93492dd9a21e7bdd1c4e0ed0b7e2",
+          "adapter": "fujian",
+          "parser_version": "fujian-v2",
+          "extracted_at": "2026-12-24T19:01:08+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "89": 7.22,
+            "92": 7.76,
+            "95": 8.29,
+            "0": 7.45
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
       "province_code": "360000",
       "province_name": "江西省",
       "sources": [
@@ -540,6 +636,92 @@
       ]
     },
     {
+      "province_code": "500000",
+      "province_name": "重庆市",
+      "sources": [
+        {
+          "name": "重庆市发展和改革委员会",
+          "url": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgzc/202612/t20261224_16830202.html",
+          "notice_id": "chongqing-05056736bba06cc69a419787e98f0e21",
+          "title": "重庆市成品油价格调整",
+          "raw_sha256": "56e5c39d2708e0862ea081be75b2ff5dc51dd4f6c0330d5b94f1ed1734c93f84",
+          "adapter": "generic",
+          "parser_version": "generic-v2",
+          "extracted_at": "2026-12-24T19:01:10+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "89": 7.43,
+            "92": 7.86,
+            "95": 8.3,
+            "0": 7.52
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
+      "province_code": "510000",
+      "province_name": "四川省",
+      "sources": [
+        {
+          "name": "四川省发展和改革委员会",
+          "url": "https://fgw.sc.gov.cn/sfgw/tzgg/2026/12/24/23d75da8fdd2421eb1fa1cd4fa31ad2b.shtml",
+          "notice_id": "sichuan-cd85e2167fb96b4f102e93366296ff59",
+          "title": "关于降低成品油价格的通知（川发改价格〔2026〕593号）",
+          "raw_sha256": "019072691c04d67865fccf864df534cb22fe1032a63772d014b3d793d0b609b0",
+          "adapter": "sichuan",
+          "parser_version": "sichuan-v3",
+          "extracted_at": "2026-12-24T19:01:11+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "high"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "sichuan-1",
+          "zone_name": "一价区",
+          "items": {
+            "89": 7.32,
+            "92": 7.89,
+            "95": 8.43,
+            "0": 7.5
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "sichuan-2",
+          "zone_name": "二价区",
+          "items": {
+            "89": 7.4,
+            "92": 7.97,
+            "95": 8.51,
+            "0": 7.59
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "sichuan-3",
+          "zone_name": "三价区",
+          "items": {
+            "89": 7.47,
+            "92": 8.04,
+            "95": 8.59,
+            "0": 7.67
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
       "province_code": "520000",
       "province_name": "贵州省",
       "sources": [
@@ -588,6 +770,81 @@
             "92": 7.99,
             "95": 8.44,
             "0": 7.62
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
+      "province_code": "530000",
+      "province_name": "云南省",
+      "sources": [
+        {
+          "name": "云南省发展和改革委员会",
+          "url": "https://yndrc.yn.gov.cn/zwgk/fdzdgknr/jgysf/202612/t20261224_4402404.html",
+          "notice_id": "yunnan-6aa39b404bbcbcb5623c6662ddb093b9",
+          "title": "云南省成品油价格按机制调整",
+          "raw_sha256": "7034537fc0f1c94d79c6dede7b83dfc0330bf8346299cf345fe7adee7ebfa05b",
+          "adapter": "yunnan",
+          "parser_version": "yunnan-v2",
+          "extracted_at": "2026-12-24T19:01:12+08:00",
+          "published_at": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "yunnan-1",
+          "zone_name": "一价区",
+          "items": {
+            "89": 7.31,
+            "92": 7.94,
+            "95": 8.52,
+            "0": 7.53
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "yunnan-2",
+          "zone_name": "二价区",
+          "items": {
+            "89": 7.39,
+            "92": 8.02,
+            "95": 8.6,
+            "0": 7.61
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "yunnan-3",
+          "zone_name": "三价区",
+          "items": {
+            "89": 7.46,
+            "92": 8.09,
+            "95": 8.68,
+            "0": 7.7
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "yunnan-4",
+          "zone_name": "四价区",
+          "items": {
+            "89": 7.54,
+            "92": 8.17,
+            "95": 8.76,
+            "0": 7.78
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "yunnan-5",
+          "zone_name": "五价区",
+          "items": {
+            "89": 7.6,
+            "92": 8.23,
+            "95": 8.82,
+            "0": 7.85
           },
           "missing_products": []
         }
@@ -680,6 +937,60 @@
       ]
     },
     {
+      "province_code": "630000",
+      "province_name": "青海省",
+      "sources": [
+        {
+          "name": "青海省发展和改革委员会",
+          "url": "http://fgw.qinghai.gov.cn/xwzx/tzgg/202612/t20261224_93347.html",
+          "notice_id": "qinghai-3f68ae1798238698364ed54e4c341311",
+          "title": "我省按照价格形成机制下调省内成品油最高零售价格",
+          "raw_sha256": "c8eee5da7d2fc67290d1f008d6e1305bd861905fcf786afcc4f4248d77788613",
+          "adapter": "qinghai",
+          "parser_version": "qinghai-v2",
+          "extracted_at": "2026-12-24T19:01:23+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "qinghai-1",
+          "zone_name": "一价区",
+          "items": {
+            "89": 7.28,
+            "92": 7.75,
+            "95": 8.31,
+            "0": 7.38
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "qinghai-2",
+          "zone_name": "二价区",
+          "items": {
+            "89": 7.36,
+            "92": 7.84,
+            "95": 8.41,
+            "0": 7.47
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "qinghai-3",
+          "zone_name": "三价区",
+          "items": {
+            "89": 7.46,
+            "92": 7.95,
+            "95": 8.52,
+            "0": 7.58
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
       "province_code": "640000",
       "province_name": "宁夏回族自治区",
       "sources": [
@@ -744,5 +1055,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-24T17:32:10+08:00"
+  "updated_at": "2026-12-24T19:01:26+08:00"
 }
