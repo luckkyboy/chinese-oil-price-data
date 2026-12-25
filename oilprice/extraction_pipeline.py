@@ -11,7 +11,7 @@ from .extract.doc import doc_to_text
 from .extract.docx import docx_to_text
 from .extract.html import html_to_text
 from .extract.pdf import pdf_to_text
-from .extract.xls import xls_to_text
+from .extract.xls import xls_to_text, xlsx_to_text
 from .errors import OcrError, TextExtractionError
 from .fetching import should_ocr_attachment
 from .io import emit_result, new_artifact_directory, now_china_iso, read_json, repo_relative, write_json
@@ -34,6 +34,7 @@ DOCUMENT_TEXT_EXTRACTORS: dict[str, Callable[[Path], str]] = {
     ".docx": docx_to_text,
     ".pdf": pdf_to_text,
     ".xls": xls_to_text,
+    ".xlsx": xlsx_to_text,
 }
 
 

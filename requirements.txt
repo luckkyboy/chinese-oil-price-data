@@ -1,4 +1,3 @@
-# Core crawling, extraction, and normalization code uses Python standard library only.
 # Keep lightweight runtime dependencies shared with quality CI.
 -r requirements-core.txt
 #

@@ -6,14 +6,37 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
+from openpyxl import Workbook
+
 from oilprice import extraction_pipeline
 from oilprice.errors import TextExtractionError
 from oilprice.extract.doc import doc_to_text
 from oilprice.io import read_json, write_json
 from oilprice.options import ExtractFilesOptions
+from oilprice.parsers import parse_notice
 
 
 class AttachmentExtractionObservabilityTests(unittest.TestCase):
+    def test_xlsx_price_table_parses_with_hunan_adapter(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "price-table.xlsx"
+            workbook = Workbook()
+            sheet = workbook.active
+            sheet.append(["品名型号", "品质比率", "零售最高价（元/吨）", "零售最高价（元/升）"])
+            sheet.append(["89号汽油（VIB）", 100, 9740, 7.25782414307004, 9440])
+            sheet.append(["92号汽油（VIB）", 106, 10324.4, 7.74523630907727, 10024.4])
+            sheet.append(["95号汽油（VIB）", 112, 10908.8, 8.23305660377359, 10608.8])
+            sheet.append(["0号车用柴油（VI）", 100, 8720, 7.5237273511648, 8420])
+            sheet.append(["此表价格为全省统一价，从2026年12月24日24时起执行。"])
+            workbook.save(path)
+            workbook.close()
+
+            text = extraction_pipeline.extract_attachment_text(path)
+            parsed = extraction_pipeline.normalize_parsed_prices(parse_notice("ningxia", text))
+
+        self.assertEqual(parsed["adjustment_date"], "2026-12-24")
+        self.assertEqual(parsed["extracted_prices"], {"89": 7.26, "92": 7.75, "95": 8.23, "0": 7.52})
+
     def test_legacy_doc_extractor_returns_normalized_text(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "notice.doc"
@@ -36,7 +59,7 @@ class AttachmentExtractionObservabilityTests(unittest.TestCase):
                 root,
                 [
                     ("legacy.rtf", "document"),
-                    ("workbook.xlsx", "document"),
+                    ("notice.odt", "document"),
                 ],
             )
 
@@ -57,7 +80,7 @@ class AttachmentExtractionObservabilityTests(unittest.TestCase):
             extracted_path = root / index["notices"][0]["extracted_path"].lstrip("/")
             extracted_attachments = read_json(extracted_path)["attachments"]
 
-            for suffix, position in ((".rtf", 0), (".xlsx", 1)):
+            for suffix, position in ((".rtf", 0), (".odt", 1)):
                 with self.subTest(suffix=suffix):
                     indexed_error = indexed_attachments[position]["extraction_error"]
                     self.assertIn(suffix, indexed_error)
@@ -68,7 +91,7 @@ class AttachmentExtractionObservabilityTests(unittest.TestCase):
 
             warning_output = "\n".join(logs.output)
             self.assertIn("suffix=.rtf", warning_output)
-            self.assertIn("suffix=.xlsx", warning_output)
+            self.assertIn("suffix=.odt", warning_output)
 
     def test_all_supported_document_suffixes_still_dispatch_to_extractors(self) -> None:
         calls: list[tuple[str, str]] = []

@@ -1,3 +1,4 @@
 # Lightweight runtime dependencies also installed by quality CI.
 jsonschema==4.26.0
 legacy-doc==0.2.1
+openpyxl==3.1.5

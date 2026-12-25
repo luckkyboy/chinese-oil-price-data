@@ -3,6 +3,23 @@ from __future__ import annotations
 from pathlib import Path
 
 
+def xlsx_to_text(path: Path) -> str:
+    from openpyxl import load_workbook
+
+    workbook = load_workbook(path, read_only=True, data_only=True, keep_links=False)
+    lines: list[str] = []
+    try:
+        for sheet in workbook.worksheets:
+            for row in sheet.iter_rows(values_only=True):
+                cells = [str(value).strip() for value in row if value is not None]
+                line = " ".join(cell for cell in cells if cell)
+                if line:
+                    lines.append(line)
+    finally:
+        workbook.close()
+    return "\n".join(lines)
+
+
 def xls_to_text(path: Path) -> str:
     try:
         import xlrd
