@@ -573,6 +573,38 @@
       ]
     },
     {
+      "province_code": "430000",
+      "province_name": "湖南省",
+      "sources": [
+        {
+          "name": "湖南省发展和改革委员会",
+          "url": "https://fgw.hunan.gov.cn/fgw/jggb11/202612/t20261224_34134530.html",
+          "notice_id": "hunan-ca6eb5db485eaf3591d36669be8969df",
+          "title": "2026-12-24 var keywords = \"\"; if(keywords!=\"\"&&keywords!=\"null\")document.write(' '+keywords+''); 关于调整成品油价格的通知(2026年12月24日)",
+          "raw_sha256": "505f090def824191ca2f0a8d3234e18a97722fcc95d38c222a73b6de27f44c1f",
+          "adapter": "ningxia",
+          "parser_version": "ningxia-v3",
+          "extracted_at": "2026-12-25T16:31:54+08:00",
+          "published_at": "2026-12-24",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "89": 7.26,
+            "92": 7.75,
+            "95": 8.23,
+            "0": 7.52
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
       "province_code": "440000",
       "province_name": "广东省",
       "sources": [
@@ -851,6 +883,73 @@
       ]
     },
     {
+      "province_code": "540000",
+      "province_name": "西藏自治区",
+      "sources": [
+        {
+          "name": "西藏自治区发展和改革委员会",
+          "url": "https://drc.xizang.gov.cn/zwgk_1941/tz/202612/t20261225_575108.html",
+          "notice_id": "xizang-365b4121ba0874791375b2b24b20ef1c",
+          "title": "西藏自治区成品油销售价格调整通知",
+          "raw_sha256": "400f8041ea278136d623784ba67ed18182674bc7c5c5e02ee1c4f662575154fb",
+          "adapter": "xizang",
+          "parser_version": "xizang-v2",
+          "extracted_at": "2026-12-25T16:31:56+08:00",
+          "published_at": "2026-12-25",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        },
+        {
+          "name": "西藏自治区发展和改革委员会",
+          "url": "https://drc.xizang.gov.cn/fgdt/jggl/202612/t20261225_575115.html",
+          "notice_id": "xizang-de638d7211f2db637a32e2d10a2dccc2",
+          "title": "西藏自治区成品油销售价格调整通知",
+          "raw_sha256": "5dca44161b54b965942b1ea655577e4557edcca493ffd5873b393e918b3e5906",
+          "adapter": "xizang",
+          "parser_version": "xizang-v2",
+          "extracted_at": "2026-12-25T16:31:56+08:00",
+          "published_at": "2026-12-25",
+          "adjustment_date": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "xizang-ali",
+          "zone_name": "阿里价区",
+          "items": {
+            "89": 8.54,
+            "92": 9.06,
+            "95": 9.57,
+            "0": 8.4
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "xizang-changdu",
+          "zone_name": "昌都价区",
+          "items": {
+            "89": 8.35,
+            "92": 8.86,
+            "95": 9.35,
+            "0": 8.2
+          },
+          "missing_products": []
+        },
+        {
+          "zone_code": "xizang-lasa",
+          "zone_name": "拉萨价区",
+          "items": {
+            "89": 8.18,
+            "92": 8.67,
+            "95": 9.17,
+            "0": 8.0
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
       "province_code": "610000",
       "province_name": "陕西省",
       "sources": [
@@ -1055,5 +1154,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-24T19:01:26+08:00"
+  "updated_at": "2026-12-25T16:31:56+08:00"
 }
