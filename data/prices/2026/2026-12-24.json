@@ -637,6 +637,37 @@
       ]
     },
     {
+      "province_code": "450000",
+      "province_name": "广西壮族自治区",
+      "sources": [
+        {
+          "name": "广西壮族自治区发展和改革委员会",
+          "url": "http://fgw.gxzf.gov.cn/xwzx/xwfb/cpyjg/t28491617.shtml",
+          "notice_id": "guangxi-34ae9654015f21000284602b11ad9cbf",
+          "title": "2026年12月24日24时起广西成品油价格调整",
+          "raw_sha256": "534893e086932285130e63222ad2babeeb623d018cddc599e9e8bfbeec95cf35",
+          "adapter": "guangxi",
+          "parser_version": "guangxi-v2",
+          "extracted_at": "2026-12-25T16:43:04+08:00",
+          "published_at": "2026-12-24",
+          "confidence": "medium"
+        }
+      ],
+      "zones": [
+        {
+          "zone_code": "default",
+          "zone_name": "默认价区",
+          "items": {
+            "89": 7.31,
+            "92": 7.85,
+            "95": 8.49,
+            "0": 7.51
+          },
+          "missing_products": []
+        }
+      ]
+    },
+    {
       "province_code": "460000",
       "province_name": "海南省",
       "sources": [
@@ -1154,5 +1185,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-25T16:31:56+08:00"
+  "updated_at": "2026-12-25T16:43:04+08:00"
 }
